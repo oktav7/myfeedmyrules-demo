@@ -6,7 +6,7 @@
 
 (function (root) {
   const CONFIG = {
-    name: 'My Feed My Rules', // the manifest says the same; a test compares them
+    name: 'DEMO My Feed My Rules', // the manifest says the same
 
     fullDays: 7, // from the first visit to YouTube: everything on, nothing asked
     freeMinutes: 60, // after that: free minutes a day, for as long as the person likes

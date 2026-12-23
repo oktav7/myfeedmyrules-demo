@@ -1,13 +1,11 @@
 // Wakes up only when the page or the popup asks something about the license, so that an
 // answer is kept even when the popup closes first. See license.js for what it may send.
 
-importScripts('config.js', 'plan.js', 'license.js', 'demo-seller.js', 'demo-states.js');
+importScripts('config.js', 'plan.js', 'license.js', 'demo-seller.js');
 
-// DEMO ONLY: starts in the free week, as the real one does, and opens the demo's page.
-chrome.runtime.onInstalled.addListener(async ({ reason }) => {
-  if (reason !== 'install') return;
-  await DEMO.go('trial');
-  chrome.runtime.openOptionsPage();
+// DEMO ONLY: opens the demo's page. The free week starts by itself, as in the real one.
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'install') chrome.runtime.openOptionsPage();
 });
 
 (function ({ chrome, CONFIG, PLAN, LICENSE, fetch }) {

@@ -4,7 +4,7 @@ A Chrome extension that takes YouTube™ down to what you came for: search, the 
 
 ![The same YouTube video page before and after: with the extension, the suggested videos and comments are gone](images/before-after.png)
 
-This is the whole product with one part replaced: the seller. Here the key `DEMO` unlocks it, nothing can be bought, and nothing is sent anywhere. The version for everyone is on its way to the Chrome Web Store: https://myfeedmyrules.com
+This is the whole product with one part replaced: the seller. Here the key `DEMO` unlocks it, nothing can be bought, and the extension sends nothing anywhere. The version for everyone is on its way to the Chrome Web Store: https://myfeedmyrules.com
 
 ## Install it with your AI agent
 
@@ -27,7 +27,7 @@ The agent can fetch the files and tell you what to click. The clicks in Chrome s
 
    Put the folder where it can stay: Chrome runs the extension from there.
 2. Open `chrome://extensions` in Chrome.
-3. Turn on **Developer mode**, top right.
+3. Turn on **Developer mode**, top right, and leave it on: without it Chrome switches this extension off the next time it starts.
 4. Click **Load unpacked**, top left, and choose the folder named `extension` inside the one you downloaded.
 5. A page opens that says "My Feed My Rules is on". Open YouTube, and reload any YouTube tab that was already open.
 6. To keep it on: click the puzzle piece at the top right of Chrome, then **DEMO My Feed My Rules**, then **I have a key**. Type `DEMO` and press **Unlock**.
@@ -70,15 +70,16 @@ You are helping a person install an unpacked Chrome extension on their own compu
 | What the person sees | What to do |
 | --- | --- |
 | "Manifest file is missing or unreadable" | They chose the outer folder. Choose the one named `extension` inside it. |
+| The extension stopped working, and its card says it is off | Developer mode was turned off. Turn it on again and leave it on: the extension comes back by itself. |
 | No Load unpacked button | Developer mode is off. If it cannot be turned on, the browser is managed by a company or school: stop there. |
 | YouTube looks the same as before | Reload the tab. Then check that the extension is switched on in `chrome://extensions`. |
 | "Paused until tomorrow" in the popup | The free hour is used up. Enter the key `DEMO`. |
 | "That key was not found" | The key is `DEMO`. |
 | The extension disappeared or shows an error after a restart | The folder was moved or deleted. Put it back, or load it again from its new place. |
 
-**What to tell a person who asks if it is safe:** it asks for two things, to run on www.youtube.com and to save its settings (`extension/manifest.json`). It makes no network requests: `extension/demo-seller.js` answers in the seller's place. It is plain JavaScript with no dependencies, so you can read all of it before they install it.
+**What to tell a person who asks if it is safe:** it asks for two things, to run on www.youtube.com and to save its settings (`extension/manifest.json`). It makes no network requests: `extension/demo-seller.js` answers in the seller's place. If Chrome sync is on, Chrome itself may save the switches and the key with the person's Google account. It is plain JavaScript with no dependencies, so you can read all of it before they install it.
 
-**To update:** run `git pull` in the folder, then the person clicks the round arrow on the extension's card in `chrome://extensions` and reloads YouTube. **To remove:** Remove on that card, then delete the folder.
+**To update:** run `git pull` in the folder, or download the ZIP again and put the new files in the same place, because Chrome loads them from there. Then the person clicks the round arrow on the extension's card in `chrome://extensions` and reloads YouTube. **To remove:** Remove on that card, then delete the folder.
 
 ## What it hides
 
@@ -103,7 +104,7 @@ Plain JavaScript, HTML and CSS. No framework, no dependencies, no build step to 
 - **It fails closed.** The script only ever reveals. If it breaks, or the settings cannot be read, the hidden parts stay hidden.
 - **One file knows YouTube.** Every selector is in `selectors.js`, with a note on what it hides. The stylesheet and the popup's list both come from it, so when YouTube changes its pages there is one place to fix.
 - **One file talks to the seller.** `license.js` sends the key and nothing about what you watch. A clear "no" from the seller ends a license at once. An outage does not: a key stays good for two weeks without an answer.
-- **Tested on live YouTube.** Each hidden part is first found showing with the extension off, then hidden with it on.
+- **Tested on live YouTube.** A selector counts only when what it hides was found showing with the extension off, and hidden with it on. The few that no live run could show are marked `unproven` in `selectors.js`. The tests are not in this repo.
 
 | File in `extension/` | What it does |
 | --- | --- |
@@ -120,6 +121,9 @@ Plain JavaScript, HTML and CSS. No framework, no dependencies, no build step to 
 
 - It works on www.youtube.com on a computer, not on a phone. It is tested in Chrome, not in other browsers.
 - Ads stay.
+- One version at a time: remove this demo before you install the one from the store. Two at once get in each other's way.
+- YouTube sometimes shows a "Shorts" button above the search results. It stays, and leads to an empty or nearly empty list.
+- For some visitors YouTube refuses to open a Short on the watch page when its address is typed or opened from another site. The extension goes round that, which takes a few seconds.
 - Signed in, the open left menu shows your subscribed channels under an empty title and leaves out Liked videos. With the menu closed, you find them under You.
 - YouTube changes its pages without notice, so something hidden can show again until it is fixed here.
 

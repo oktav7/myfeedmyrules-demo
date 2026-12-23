@@ -23,7 +23,7 @@
       trial: { title: 'Everything is free', text: `Until ${day}. After that, ${daily} stays free.` },
       free: { title: `${left} free ${left === 1 ? 'minute' : 'minutes'} left today`, text: 'Counted only while you use YouTube. The count stays on this computer.' },
       paused: { title: 'Paused until tomorrow', text: `Today's free ${freeMinutes === 60 ? 'hour' : 'time'} is used up, so YouTube shows everything again.` },
-      paid: { title: 'On all day, every day', text: 'Thank you for paying for it.' },
+      paid: { title: 'On all day, every day', text: 'This is the demo: nothing was paid.' },
     }[state];
     const reason = {
       ended: ' Your key is no longer active. If a payment failed, fix it under Manage purchase.',
