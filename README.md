@@ -127,6 +127,6 @@ Plain JavaScript, HTML and CSS. No framework, no dependencies, no build step to 
 
 You are welcome to read it and to run it for yourself. It is not open source: please do not publish or sell it, or a version of it.
 
-Made by Eduard Mitsura. Questions: hello@myfeedmyrules.com
+Made by Ed Mitsura. Questions: hello@myfeedmyrules.com
 
 My Feed My Rules is an independent product, not made or endorsed by Google. YouTube is a trademark of Google LLC. Use of this trademark is subject to Google Permissions.
