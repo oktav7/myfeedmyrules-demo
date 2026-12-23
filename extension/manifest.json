@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "DEMO My Feed My Rules",
+  "short_name": "DEMO",
+  "version": "1.1.0",
+  "description": "The demo. Hides the home feed, Shorts, suggestions and comments on YouTube™. The key is DEMO, and nothing is sent anywhere.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "DEMO My Feed My Rules",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "css": [
+        "hide.css"
+      ],
+      "js": [
+        "config.js",
+        "plan.js",
+        "notice.js",
+        "selectors.js",
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "version_name": "1.1.0 demo",
+  "options_page": "demo.html"
+}

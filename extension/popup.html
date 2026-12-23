@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="light dark">
+    <title>My Feed My Rules</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="selectors.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="plan.js" defer></script>
+    <script src="popup.js" defer></script>
+    <script src="popup-plan.js" defer></script>
+  </head>
+  <body data-state="loading">
+    <div id="master"></div>
+    <fieldset id="items">
+      <legend>What to hide</legend>
+    </fieldset>
+    <p id="message" role="alert"></p>
+    <section id="plan" aria-label="Your plan" hidden>
+      <p id="plan-title"></p>
+      <p id="plan-text"></p>
+      <a id="plan-buy" class="buy" target="_blank" rel="noopener noreferrer">Keep it on all day</a>
+      <p id="plan-price"></p>
+      <p id="plan-links">
+        <a id="plan-early" class="buy" target="_blank" rel="noopener noreferrer">Buy now</a>
+        <a id="plan-manage" target="_blank" rel="noopener noreferrer">Manage purchase</a>
+        <button id="plan-again" type="button">Check again</button>
+        <button id="plan-remove" type="button">Remove key</button>
+        <button id="plan-have" type="button" aria-expanded="false" aria-controls="plan-form">I have a key</button>
+      </p>
+      <form id="plan-form" hidden>
+        <label for="plan-key">License key</label>
+        <input id="plan-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="DEMO">
+        <button id="plan-unlock">Unlock</button>
+        <p id="plan-consent">This is the demo: the key is DEMO, and nothing is sent anywhere.</p>
+      </form>
+      <p id="plan-answer" role="status"></p>
+    </section>
+  </body>
+</html>

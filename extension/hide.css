@@ -1,0 +1,180 @@
+/* Written by tools/build-css.js from selectors.js. Do not edit it here.
+   Everything is hidden until the script puts an attribute on <html> that says otherwise.
+   Only the Shorts tab needs the script, where YouTube does not call it "Shorts". */
+
+
+/* ===== Home feed ===== */
+
+/* the grey placeholder cards while the home page loads */
+html:not([data-ytb-off]):not([data-ytb-show-home]) #home-page-skeleton { display: none !important; }
+
+/* the whole home page: feed, topic chips, Shorts shelves */
+html:not([data-ytb-off]):not([data-ytb-show-home]) ytd-browse[page-subtype="home"] { display: none !important; }
+
+/* the home feed when it is opened at /feed/trending */
+html:not([data-ytb-off]):not([data-ytb-show-home]) ytd-browse[page-subtype="trending"] { display: none !important; }
+
+/* the home feed when it is opened at /feed/explore */
+html:not([data-ytb-off]):not([data-ytb-show-home]) ytd-browse[page-subtype="explore"] { display: none !important; }
+
+
+/* ===== Shorts ===== */
+
+/* Shorts in the left menu */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-guide-entry-renderer:has(> a[href="/"]) ~ ytd-guide-entry-renderer:not([id]):has(> a:not([href])) { display: none !important; }
+
+/* Shorts in the small left menu */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(> a[href^="/shorts"]) { display: none !important; }
+
+/* a shelf of Shorts in search results */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-search grid-shelf-view-model:has(a[href^="/shorts/"]) { display: none !important; }
+
+/* a single Short among the search results */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-search ytd-video-renderer:has(a#thumbnail[href^="/shorts/"]) { display: none !important; }
+
+/* a Short inside another shelf in search results */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-search ytd-grid-video-renderer:has(a[href^="/shorts/"]) { display: none !important; }
+
+/* "Shorts" in the search filters window */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-search-filter-renderer:has(a[href*="sp=EgIQCQ"]) { display: none !important; }
+
+/* the load-more mark under results that are only Shorts */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-search ytd-item-section-renderer:has(a[href^="/shorts/"]):not(:has(a[href^="/watch"], a[href^="/playlist"], ytd-channel-renderer)) + ytd-item-section-renderer:has(a[href^="/shorts/"]):not(:has(a[href^="/watch"], a[href^="/playlist"], ytd-channel-renderer)) + ytd-item-section-renderer:has(a[href^="/shorts/"]):not(:has(a[href^="/watch"], a[href^="/playlist"], ytd-channel-renderer)) + ytd-continuation-item-renderer { display: none !important; }
+
+/* a shelf of Shorts */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-reel-shelf-renderer { display: none !important; }
+
+/* a single Short in any shelf */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytm-shorts-lockup-view-model-v2:not(ytd-browse[page-subtype="playlist"] *) { display: none !important; }
+
+/* a single Short in any shelf, its inner part */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytm-shorts-lockup-view-model:not(ytd-browse[page-subtype="playlist"] *) { display: none !important; }
+
+/* a single Short among ordinary videos */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-rich-item-renderer:has(ytd-rich-grid-media a[href^="/shorts/"]):not(ytd-browse[page-subtype="playlist"] *) { display: none !important; }
+
+/* the grid of a Shorts tab */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-rich-grid-renderer[is-shorts-grid]:not(ytd-browse[page-subtype="playlist"] *) { display: none !important; }
+
+/* the Shorts player */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-shorts { display: none !important; }
+
+/* the Shorts player while its page loads */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) body > #player.shorts { display: none !important; }
+
+/* the empty section around a shelf of Shorts */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-item-section-renderer:has(> #contents > ytd-reel-shelf-renderer:only-child) { display: none !important; }
+
+/* a shelf of Shorts in the home feed */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-rich-shelf-renderer[is-shorts] { display: none !important; }
+
+/* the Shorts tab of a channel */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-tabbed-page-header yt-tab-shape[tab-title="Shorts"] { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="1"] ytd-tabbed-page-header yt-tab-shape:nth-child(1) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="2"] ytd-tabbed-page-header yt-tab-shape:nth-child(2) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="3"] ytd-tabbed-page-header yt-tab-shape:nth-child(3) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="4"] ytd-tabbed-page-header yt-tab-shape:nth-child(4) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="5"] ytd-tabbed-page-header yt-tab-shape:nth-child(5) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="6"] ytd-tabbed-page-header yt-tab-shape:nth-child(6) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="7"] ytd-tabbed-page-header yt-tab-shape:nth-child(7) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="8"] ytd-tabbed-page-header yt-tab-shape:nth-child(8) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="9"] ytd-tabbed-page-header yt-tab-shape:nth-child(9) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="10"] ytd-tabbed-page-header yt-tab-shape:nth-child(10) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="11"] ytd-tabbed-page-header yt-tab-shape:nth-child(11) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="12"] ytd-tabbed-page-header yt-tab-shape:nth-child(12) { display: none !important; }
+
+
+/* ===== Subscriptions feed ===== */
+
+/* the Subscriptions page */
+html:not([data-ytb-off]):not([data-ytb-show-subscriptions]) ytd-browse[page-subtype="subscriptions"] { display: none !important; }
+
+/* Subscriptions in the left menu */
+html:not([data-ytb-off]):not([data-ytb-show-subscriptions]) ytd-guide-entry-renderer:has(> a[href^="/feed/subscriptions"]) { display: none !important; }
+
+/* Subscriptions in the small left menu */
+html:not([data-ytb-off]):not([data-ytb-show-subscriptions]) ytd-mini-guide-entry-renderer:has(> a[href^="/feed/subscriptions"]) { display: none !important; }
+
+
+/* ===== Explore, Trending and More ===== */
+
+/* the "More" group in the left menu */
+html:not([data-ytb-off]):not([data-ytb-show-explore]) ytd-guide-collapsible-section-entry-renderer:has(a[href^="/gaming"], a[href^="/podcasts"], a[href^="/playables"], a[href^="/feed/storefront"], a[href^="/feed/trending"], a[href^="/feed/explore"], a[href="/premium"], a[href^="https://music.youtube.com"], a[href^="https://www.youtubekids.com"], a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"], a[href="/channel/UC4R8DWoMoI7CAwX8_LjQHig"]):not(:has(a[href="/"], a[href^="/feed/history"], a[href^="/feed/you"], a[href^="/feed/playlists"], a[href^="/playlist"], a[href^="/feed/subscriptions"], a[href^="/feed/channels"])) { display: none !important; }
+
+/* the Explore and More from YouTube sections in the classic left menu */
+html:not([data-ytb-off]):not([data-ytb-show-explore]) ytd-guide-section-renderer:has(a[href^="/gaming"], a[href^="/podcasts"], a[href^="/playables"], a[href^="/feed/storefront"], a[href^="/feed/trending"], a[href^="/feed/explore"], a[href="/premium"], a[href^="https://music.youtube.com"], a[href^="https://www.youtubekids.com"], a[href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"], a[href="/channel/UC4R8DWoMoI7CAwX8_LjQHig"]):not(:has(a[href="/"], a[href^="/feed/history"], a[href^="/feed/you"], a[href^="/feed/playlists"], a[href^="/playlist"], a[href^="/feed/subscriptions"], a[href^="/feed/channels"])) { display: none !important; }
+
+/* "More" in the small left menu */
+html:not([data-ytb-off]):not([data-ytb-show-explore]) ytd-mini-guide-entry-renderer:last-of-type:has(> a[href="#"]) { display: none !important; }
+
+/* the list that opens from "More" in the small left menu */
+html:not([data-ytb-off]):not([data-ytb-show-explore]) tp-yt-iron-dropdown:has(yt-sheet-view-model a[href^="https://music.youtube.com"]) { display: none !important; }
+
+
+/* ===== Suggested videos, Mix lists and end screens ===== */
+
+/* suggested videos beside or under the video */
+html:not([data-ytb-off]):not([data-ytb-show-suggestions]) #related { display: none !important; }
+
+/* the cards over the last seconds of a video */
+html:not([data-ytb-off]):not([data-ytb-show-suggestions]) .ytp-ce-element { display: none !important; }
+
+/* the button that hides those cards */
+html:not([data-ytb-off]):not([data-ytb-show-suggestions]) .ytp-ce-hide-button-container { display: none !important; }
+
+/* the grid of videos after the end, and "More videos" in full screen */
+html:not([data-ytb-off]):not([data-ytb-show-suggestions]) .ytp-fullscreen-grid { display: none !important; }
+
+/* the older grid of videos after the end */
+html:not([data-ytb-off]):not([data-ytb-show-suggestions]) .html5-endscreen { display: none !important; }
+
+/* the "Up next" countdown */
+html:not([data-ytb-off]):not([data-ytb-show-suggestions]) .ytp-autonav-endscreen-countdown-overlay { display: none !important; }
+
+/* the list of a Mix beside the video */
+html:not([data-ytb-off]):not([data-ytb-show-suggestions]) ytd-playlist-panel-renderer[playlist-type^="RD"]:not([playlist-type="RDCL"]) { display: none !important; }
+
+
+/* ===== Autoplay of the next video ===== */
+
+/* the player's own autoplay switch */
+html:not([data-ytb-off]):not([data-ytb-show-autoplay]) .ytp-autonav-toggle { display: none !important; }
+
+
+/* ===== Comments ===== */
+
+/* the comments under a video */
+html:not([data-ytb-off]):not([data-ytb-show-comments]) ytd-comments { display: none !important; }
+
+/* the comments panel beside a video */
+html:not([data-ytb-off]):not([data-ytb-show-comments]) ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"] { display: none !important; }
+
+/* the comments button in full screen */
+html:not([data-ytb-off]):not([data-ytb-show-comments]) .ytp-fullscreen-quick-actions yt-player-quick-action-buttons > toggle-button-view-model { display: none !important; }
+
+/* a place YouTube reserves for a comments teaser */
+html:not([data-ytb-off]):not([data-ytb-show-comments]) #comments-leave-behind { display: none !important; }
+
+/* another place reserved for a comments teaser */
+html:not([data-ytb-off]):not([data-ytb-show-comments]) ytd-watch-metadata #comment-teaser { display: none !important; }
+
+
+/* ===== Extra shelves and cards in search results ===== */
+
+/* a shelf YouTube adds, such as "Latest from" or "Top news" */
+html:not([data-ytb-off]):not([data-ytb-show-search]) ytd-search ytd-shelf-renderer { display: none !important; }
+
+/* the row of mixes in a music artist's card */
+html:not([data-ytb-off]):not([data-ytb-show-search]) ytd-search yt-official-card-view-model horizontal-shelf-view-model { display: none !important; }
+
+/* the column with a channel or game card beside the results */
+html:not([data-ytb-off]):not([data-ytb-show-search]) ytd-search ytd-secondary-search-container-renderer:has(ytd-universal-watch-card-renderer) { display: none !important; }
+
+/* a shelf of videos in the newer style */
+html:not([data-ytb-off]):not([data-ytb-show-search]) ytd-search grid-shelf-view-model:not(:has(a[href^="/shorts/"])) { display: none !important; }
+
+/* a row of cards such as "People also search for" */
+html:not([data-ytb-off]):not([data-ytb-show-search]) ytd-search ytd-item-section-renderer > #contents > ytd-horizontal-card-list-renderer { display: none !important; }
+
+/* a row of videos in the newer style */
+html:not([data-ytb-off]):not([data-ytb-show-search]) ytd-search ytd-item-section-renderer > #contents > horizontal-shelf-view-model { display: none !important; }
