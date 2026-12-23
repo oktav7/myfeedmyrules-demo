@@ -34,7 +34,7 @@ The agent can fetch the files and tell you what to click. The clicks in Chrome s
 
 **It worked when** youtube.com shows the search box and no videos, and the extension's popup says "On all day, every day".
 
-Without the key it does what the real one does: everything is on for a week, then for one free hour a day.
+Without the key it does what the real one does: everything is on for a week, then for 30 free minutes a day.
 
 ## For AI agents
 
@@ -73,7 +73,7 @@ You are helping a person install an unpacked Chrome extension on their own compu
 | The extension stopped working, and its card says it is off | Developer mode was turned off. Turn it on again and leave it on: the extension comes back by itself. |
 | No Load unpacked button | Developer mode is off. If it cannot be turned on, the browser is managed by a company or school: stop there. |
 | YouTube looks the same as before | Reload the tab. Then check that the extension is switched on in `chrome://extensions`. |
-| "Paused until tomorrow" in the popup | The free hour is used up. Enter the key `DEMO`. |
+| "Paused until tomorrow" in the popup | Today's 30 free minutes are used up. Enter the key `DEMO`. |
 | "That key was not found" | The key is `DEMO`. |
 | The extension disappeared or shows an error after a restart | The folder was moved or deleted. Put it back, or load it again from its new place. |
 
@@ -94,7 +94,7 @@ It also stops YouTube from starting the next video. In a list of your own, the n
 
 ## See every state
 
-The page that opens after installing has a button for each moment in a customer's life: the free week, the free hour, the hour used up, paid, and a key that has ended. To come back to it, right-click the extension's button in the toolbar and choose **Options**.
+The page that opens after installing has a button for each moment in a customer's life: the free week, the free 30 minutes, the time used up, paid, and a key that has ended. To come back to it, right-click the extension's button in the toolbar and choose **Options**.
 
 ## How it is built
 
@@ -112,7 +112,7 @@ Plain JavaScript, HTML and CSS. No framework, no dependencies, no build step to 
 | `hide.css` | the stylesheet, written from that list by `tools/build-css.js` |
 | `content.js` | applies the switches, opens Shorts as normal videos, stops autoplay |
 | `popup.html`, `popup.css`, `popup.js`, `popup-plan.js` | the popup: the switches, the plan and the key |
-| `plan.js`, `notice.js` | the free week, the free hour, and the card on YouTube |
+| `plan.js`, `notice.js` | the free week, the free time of the day, and the card on YouTube |
 | `license.js`, `background.js` | the check of the key |
 | `config.js` | the name, the prices, the free time |
 | `demo-seller.js`, `demo-states.js`, `demo.html`, `demo.js` | only in this demo: the stand-in seller and the page with the states |

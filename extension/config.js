@@ -9,7 +9,7 @@
     name: 'DEMO My Feed My Rules', // the manifest says the same
 
     fullDays: 7, // from the first visit to YouTube: everything on, nothing asked
-    freeMinutes: 60, // after that: free minutes a day, for as long as the person likes
+    freeMinutes: 30, // after that: free minutes a day, for as long as the person likes
 
     price: { year: 'US$19.99', month: 'US$3.99', once: 'US$39' }, // words only: the checkout charges what Polar has
     places: 5, // browsers on one key; the same, words only

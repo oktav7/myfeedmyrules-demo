@@ -192,7 +192,7 @@
       return here().searchParams.get('v') === id;
     }
 
-    // For the free hour: is a video playing here, and is anyone using this page at all?
+    // For the free time: is a video playing here, and is anyone using this page at all?
     let lastTouch = performance.now();
     on(['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchmove'], () => { lastTouch = performance.now(); });
     settings.isPlaying = () => {

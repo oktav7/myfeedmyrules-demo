@@ -20,7 +20,7 @@
     const day = ends && new Date(ends).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
     const daily = freeMinutes === 60 ? 'one hour a day' : `${freeMinutes} minutes a day`;
     const said = {
-      trial: { title: 'Everything is free', text: `Until ${day}. After that, ${daily} stays free.` },
+      trial: { title: 'Everything is free', text: `Until ${day}. After that, it is free for ${daily}.` },
       free: { title: `${left} free ${left === 1 ? 'minute' : 'minutes'} left today`, text: 'Counted only while you use YouTube. The count stays on this computer.' },
       paused: { title: 'Paused until tomorrow', text: `Today's free ${freeMinutes === 60 ? 'hour' : 'time'} is used up, so YouTube shows everything again.` },
       paid: { title: 'On all day, every day', text: 'This is the demo: nothing was paid.' },
