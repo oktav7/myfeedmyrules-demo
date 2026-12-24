@@ -32,6 +32,9 @@ html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-search grid-shelf-view-
 /* a single Short among the search results */
 html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-search ytd-video-renderer:has(a#thumbnail[href^="/shorts/"]) { display: none !important; }
 
+/* a single Short among the results of a channel's own search */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-browse[page-subtype="channels"] ytd-video-renderer:has(a#thumbnail[href^="/shorts/"]) { display: none !important; }
+
 /* a Short inside another shelf in search results */
 html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-search ytd-grid-video-renderer:has(a[href^="/shorts/"]) { display: none !important; }
 
@@ -40,6 +43,9 @@ html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-search-filter-renderer:
 
 /* the load-more mark under results that are only Shorts */
 html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-search ytd-item-section-renderer:has(a[href^="/shorts/"]):not(:has(a[href^="/watch"], a[href^="/playlist"], ytd-channel-renderer)) + ytd-item-section-renderer:has(a[href^="/shorts/"]):not(:has(a[href^="/watch"], a[href^="/playlist"], ytd-channel-renderer)) + ytd-item-section-renderer:has(a[href^="/shorts/"]):not(:has(a[href^="/watch"], a[href^="/playlist"], ytd-channel-renderer)) + ytd-continuation-item-renderer { display: none !important; }
+
+/* the load-more mark under a channel's own search that finds only Shorts */
+html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-browse[page-subtype="channels"] #contents:has(> ytd-item-section-renderer:nth-child(90)):not(:has(> ytd-item-section-renderer a[href^="/watch"])) > ytd-continuation-item-renderer { display: none !important; }
 
 /* a shelf of Shorts */
 html:not([data-ytb-off]):not([data-ytb-show-shorts]) ytd-reel-shelf-renderer { display: none !important; }

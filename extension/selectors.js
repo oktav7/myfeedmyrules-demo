@@ -114,6 +114,11 @@
             what: 'a single Short among the search results',
             on: ['search'],
           },
+          {
+            selector: 'ytd-browse[page-subtype="channels"] ytd-video-renderer:has(a#thumbnail[href^="/shorts/"])',
+            what: "a single Short among the results of a channel's own search",
+            on: ['channel'],
+          },
           // Matters when the added shelves are shown and Shorts are not.
           {
             selector: 'ytd-search ytd-grid-video-renderer:has(a[href^="/shorts/"])',
@@ -134,6 +139,14 @@
             selector: 'ytd-search ' + ONLY_SHORTS + ' + ' + ONLY_SHORTS + ' + ' + ONLY_SHORTS + ' + ytd-continuation-item-renderer',
             what: 'the load-more mark under results that are only Shorts',
             on: ['search'],
+          },
+          // The same in a channel's own search. There every result is a section of its own, thirty
+          // to a batch, so it is three batches without one video. Without this: 13 requests in
+          // 10 seconds with nothing touched, on a channel that makes only Shorts.
+          {
+            selector: 'ytd-browse[page-subtype="channels"] #contents:has(> ytd-item-section-renderer:nth-child(90)):not(:has(> ytd-item-section-renderer a[href^="/watch"])) > ytd-continuation-item-renderer',
+            what: "the load-more mark under a channel's own search that finds only Shorts",
+            on: ['channel'],
           },
           {
             selector: 'ytd-reel-shelf-renderer',
