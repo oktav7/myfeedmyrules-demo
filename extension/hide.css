@@ -96,7 +96,10 @@ html:not([data-ytb-off]):not([data-ytb-show-shorts])[data-ytb-shorts-tab="12"] y
 html:not([data-ytb-off]):not([data-ytb-show-subscriptions]) ytd-browse[page-subtype="subscriptions"] { display: none !important; }
 
 /* Subscriptions in the left menu */
-html:not([data-ytb-off]):not([data-ytb-show-subscriptions]) ytd-guide-entry-renderer:has(> a[href^="/feed/subscriptions"]) { display: none !important; }
+html:not([data-ytb-off]):not([data-ytb-show-subscriptions]) ytd-guide-entry-renderer:not(ytd-guide-collapsible-section-entry-renderer #header-entry):has(> a[href^="/feed/subscriptions"]) { display: none !important; }
+
+/* Subscriptions in the left menu, with no channels under it */
+html:not([data-ytb-off]):not([data-ytb-show-subscriptions]) ytd-guide-collapsible-section-entry-renderer:has(#header-entry > a[href^="/feed/subscriptions"]):not(:has(#section-items > *)) { display: none !important; }
 
 /* Subscriptions in the small left menu */
 html:not([data-ytb-off]):not([data-ytb-show-subscriptions]) ytd-mini-guide-entry-renderer:has(> a[href^="/feed/subscriptions"]) { display: none !important; }

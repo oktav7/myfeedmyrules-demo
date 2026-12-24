@@ -124,7 +124,7 @@ Plain JavaScript, HTML and CSS. No framework, no dependencies, no build step to 
 - One version at a time: remove this demo before you install the one from the store. Two at once get in each other's way.
 - YouTube sometimes shows a "Shorts" button above the search results. It stays, and leads to an empty or nearly empty list.
 - For some visitors YouTube refuses to open a Short on the watch page when its address is typed or opened from another site. The extension goes round that, which takes a few seconds.
-- Signed in, the open left menu shows your subscribed channels under an empty title and leaves out Liked videos. With the menu closed, you find them under You.
+- Signed in, "Subscriptions" in the open left menu is the title over your channels. A click folds the list and does not open the feed, which is hidden.
 - YouTube changes its pages without notice, so something hidden can show again until it is fixed here.
 
 ## Using the code

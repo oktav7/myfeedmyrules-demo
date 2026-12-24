@@ -226,10 +226,19 @@
             what: 'the Subscriptions page',
             on: ['subscriptions'],
           },
+          // Signed in, the same entry can be the title over the subscribed channels. The channels
+          // stay, so their title does too: hooks.channelsTitle takes its link away.
           {
-            selector: 'ytd-guide-entry-renderer:has(> a[href^="/feed/subscriptions"])',
+            selector: 'ytd-guide-entry-renderer:not(ytd-guide-collapsible-section-entry-renderer #header-entry):has(> a[href^="/feed/subscriptions"])',
             what: 'Subscriptions in the left menu',
             on: ['any'],
+          },
+          // Nobody to list, so the title is only a link to the hidden feed: the group goes whole.
+          {
+            selector: 'ytd-guide-collapsible-section-entry-renderer:has(#header-entry > a[href^="/feed/subscriptions"]):not(:has(#section-items > *))',
+            what: 'Subscriptions in the left menu, with no channels under it',
+            on: ['any'],
+            unproven: true,
           },
           {
             selector: 'ytd-mini-guide-entry-renderer:has(> a[href^="/feed/subscriptions"])',
@@ -422,6 +431,14 @@
           watchEndpoint: { videoId },
         },
       }),
+
+      // The title over the subscribed channels, which YouTube links to the Subscriptions feed;
+      // the group it stands in; and the arrow beside it, which folds the group.
+      channelsTitle: 'ytd-guide-collapsible-section-entry-renderer #header-entry > a[href^="/feed/subscriptions"]',
+      menuGroup: 'ytd-guide-collapsible-section-entry-renderer',
+      menuGroupFold: '#expander-collapser-button',
+
+      shortsVideo: '#shorts-player video', // the Shorts player has a video of its own
 
       player: '#movie_player',
       playerEnded: 'ended-mode', // class on the player: the video is over

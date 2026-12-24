@@ -4,7 +4,8 @@
 //   2. opens a Short on the normal watch page;
 //   3. finds the Shorts tab of a channel, for hide.css;
 //   4. stops the next video that YouTube picks;
-//   5. steps aside when today's free time is used up (plan.js, notice.js).
+//   5. makes the title over the subscribed channels fold them, not open the feed;
+//   6. steps aside when today's free time is used up (plan.js, notice.js).
 // It never touches YouTube's own settings and sends nothing anywhere. What it
 // knows of YouTube's pages is in selectors.js, under hooks.
 
@@ -13,6 +14,7 @@
   const LOOK_EVERY = 100; // ms between looks for the countdown
   const LOOKS = 60; // so for 6 seconds: it opens about a second after the end
   const HOLD_FOR = 5000; // ms after a video loads by itself in which its start is undone
+  const LEAVING_TAKES = 10000; // ms after which a Short that is still here was not left: ask again
   const IDLE_AFTER = 60000; // ms without a touch after which a page with no video playing is not in use
   // Our mark on an address, alone or with a video. What follows # stays in the browser: no server sees it.
   const MARK = '#ytb';
@@ -131,7 +133,7 @@
     let settings = null;
     let read = false; // before that, a change of plan has nothing to act on
     const plan = follow(() => read && settings.apply());
-    settings = followSettings({ YTB, html, storage, plan, applied: safely(leaveShorts) });
+    settings = followSettings({ YTB, html, storage, plan, applied: safely(leaveOnce) });
 
     // When the person last did something. First of all listeners, so that nothing below
     // can keep an action from being counted.
@@ -162,8 +164,23 @@
       if (id === null) return;
       const sentBack = here().hash === MARK;
       location.replace(!id ? '/' : sentBack ? '/' + MARK + '=' + id : watch(id));
+      // Until the watch page answers this page lives on. It is hidden, so it is silent too.
+      document.querySelector(hooks.shortsVideo)?.pause();
     }
     on('popstate', leaveShorts);
+
+    // The settings are applied again whenever the plan or a switch reports in, also while the
+    // browser is already on its way. Only a switch that goes on is a new reason to leave.
+    let wasOn = false;
+    let leftAt = -Infinity;
+    function leaveOnce() {
+      const isOn = settings.isOn('shorts');
+      if (isOn && (!wasOn || performance.now() - leftAt > LEAVING_TAKES)) {
+        leftAt = performance.now();
+        leaveShorts();
+      }
+      wasOn = isOn;
+    }
 
     // Arriving with the mark: take it off before YouTube reads the address. On the home
     // page it names the video that waits for the page to finish.
@@ -212,9 +229,9 @@
 
     // A plain click on a Short: YouTube never hears of it. A click that opens a new tab
     // is left alone, and the new tab does the rest. A link to Shorts in general does nothing.
+    const isPlain = (event) => event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
     on('click', (event) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (!settings.isOn('shorts')) return;
+      if (!isPlain(event) || !settings.isOn('shorts')) return;
       const link = event.composedPath().find((node) => node.localName === 'a' && node.href);
       const id = link && link.target !== '_blank' ? shortsId(link.href, location.href) : null;
       if (id === null) return;
@@ -229,6 +246,19 @@
     on(hooks.navigateStart, (event) => {
       const id = settings.isOn('shorts') && event.detail ? shortsId(event.detail.url, location.href) : null;
       if (id !== null) location.replace(id && id !== waiting ? watch(id) : '/');
+    });
+
+    // --- The left menu ---
+
+    // The title over the subscribed channels is a link to the Subscriptions feed, which is
+    // hidden. So a plain click on it, or the Enter key, folds the list as the arrow beside it does.
+    on('click', (event) => {
+      if (!isPlain(event) || !settings.isOn('subscriptions')) return;
+      const title = event.composedPath().find((node) => node.matches?.(hooks.channelsTitle));
+      if (!title) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      title.closest(hooks.menuGroup)?.querySelector(hooks.menuGroupFold)?.click();
     });
 
     on(hooks.pageData, (event) => {
