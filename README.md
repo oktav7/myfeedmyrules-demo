@@ -4,7 +4,7 @@ A Chrome extension that takes YouTube™ down to what you came for: search, the 
 
 ![The same YouTube video page before and after: with the extension, the suggested videos and comments are gone](images/before-after.png)
 
-This is the whole product with one part replaced: the seller. Here the key `DEMO` unlocks it, nothing can be bought, and the extension sends nothing anywhere. The version for everyone is on its way to the Chrome Web Store: https://myfeedmyrules.com
+This is the whole product with one part replaced: the seller. Here the key `DEMO` unlocks it, nothing can be bought, and the extension sends nothing anywhere. The version for everyone is in the [Chrome Web Store](https://chromewebstore.google.com/detail/hpdcobeiidindlfdnklmlaonlfkallob). Website: https://myfeedmyrules.com
 
 ## Install it with your AI agent
 
